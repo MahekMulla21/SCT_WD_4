@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple To-Do App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="app-logo" title="Click to rename">
+        <span id="app-title">BusyBee</span>
+        <span id="app-subtitle" class="logo-note">— To‑Do</span>
+      </h1>
+      <button id="add-list-btn" class="btn">+ New List</button>
+    </header>
+
+    <div class="container">
+      <aside id="lists">
+        <!-- lists rendered here -->
+      </aside>
+
+      <main>
+        <div class="toolbar">
+          <h2 id="list-title">Tasks</h2>
+          <div>
+            <button id="add-task-btn" class="btn primary">+ Add Task</button>
+          </div>
+        </div>
+
+        <div id="tasks" class="tasks">
+          <!-- tasks rendered here -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal for adding/editing task -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="modal-title">Add Task</h3>
+        <form id="task-form">
+          <label
+            >Title
+            <input type="text" id="task-title" required />
+          </label>
+          <label
+            >Notes
+            <textarea id="task-notes"></textarea>
+          </label>
+          <label
+            >Due date & time
+            <input type="datetime-local" id="task-due" />
+          </label>
+          <div class="modal-actions">
+            <button type="submit" class="btn primary">Save</button>
+            <button type="button" id="cancel-btn" class="btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

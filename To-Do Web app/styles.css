@@ -1,0 +1,249 @@
+:root {
+  --bg: linear-gradient(180deg, #fef3c7 0%, #fef2f2 50%, #eef2ff 100%);
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --accent-start: #7c3aed;
+  --accent-end: #06b6d4;
+}
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #0f172a;
+  min-height: 100vh;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(12, 12, 20, 0.12);
+}
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.6px;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+}
+.btn.primary {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.18);
+}
+/* small action buttons (used for edit/delete) */
+.btn.small {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #07203a;
+  border: 0;
+  box-shadow: none;
+}
+.btn.small.edit {
+  background: linear-gradient(90deg, #60a5fa, #3b82f6);
+  color: #fff;
+}
+.btn.small.danger {
+  background: linear-gradient(90deg, #fb7185, #ef4444);
+  color: #fff;
+}
+.list-controls .btn.small {
+  background: transparent;
+  color: var(--muted);
+  padding: 6px;
+  border-radius: 8px;
+}
+.list-controls .btn.small.danger {
+  background: linear-gradient(90deg, #ffedd5, #fee2e2);
+  color: #b91c1c;
+}
+.container {
+  display: flex;
+  height: calc(100vh - 88px);
+  gap: 14px;
+  padding: 20px;
+}
+aside#lists {
+  width: 260px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.06);
+  overflow: auto;
+}
+aside#lists .list {
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+aside#lists .list:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+aside#lists .list.active {
+  background: linear-gradient(90deg, #eef2ff, #eefbff);
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.12);
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+.list .name {
+  font-weight: 600;
+}
+main {
+  flex: 1;
+  padding: 12px 18px;
+  overflow: auto;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.toolbar h2 {
+  margin: 0;
+  color: #0b1220;
+}
+.tasks .task {
+  background: linear-gradient(90deg, #ffffff, #ffffff);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(2, 6, 23, 0.04);
+  box-shadow: 0 6px 22px rgba(12, 13, 20, 0.04);
+  transition: transform 0.09s ease;
+}
+.tasks .task:hover {
+  transform: translateY(-3px);
+}
+.task .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.task .title {
+  font-weight: 700;
+}
+.task .meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.task.completed {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 23, 0.35),
+    rgba(2, 6, 23, 0.55)
+  );
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  padding: 20px;
+  border-radius: 14px;
+  width: 460px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+}
+form label {
+  display: block;
+  margin-bottom: 8px;
+}
+form input[type="text"],
+form textarea,
+form input[type="datetime-local"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.list-controls button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Logo styling */
+#app-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+#logo-mark {
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+#app-title {
+  font-weight: 800;
+  font-size: 18px;
+  /* Use a bright yellow for visibility on the header */
+  color: #fbbf24; /* Tailwind amber-400 */
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.logo-note {
+  font-size: 12px;
+  color: #ffffff; /* make subtitle white for visibility */
+  opacity: 0.95;
+}
